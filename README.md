@@ -30,6 +30,8 @@ If you followed the above [guide](https://gist.github.com/hadilq/a491ca53076f382
 you will find below script, which is a part of script in that guide, useful.
 
 ```bash
+cat > nixos-switch.sh << EOF
+#! /usr/bin/env bash
 set -euxo pipefail
 
 DISK=/dev/nvme0n1
@@ -59,5 +61,9 @@ rm /mnt/etc/NIXOS
 cd /mnt/persist/etc/nixos
 nixos-install --flake .#darter
 reboot
+EOF
+
+chmod +x nixos-switch.sh
+./nixos-switch.sh
 ```
 
