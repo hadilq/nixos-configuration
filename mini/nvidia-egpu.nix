@@ -96,7 +96,7 @@
 
   virtualisation.containers.containersConf.settings = {
     engine = {
-      cdi_spec_dirs = lib.mkForce [ "/etc/cdi" ];  # drop /var/run/cdi entirely
+      cdi_spec_dirs = lib.mkForce [ "/etc/cdi" ]; # drop /var/run/cdi entirely
     };
   };
 }

@@ -5,7 +5,7 @@
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3.21";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     microvm = {
-      url = "github:astro/microvm.nix/0d49083ba2d7419b22908ac392777c16df9a032e";
+      url = "github:astro/microvm.nix/c103a89f25e6d2c98cee242474fe6867d3266677";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -24,7 +24,7 @@
         specialArgs = attrs;
         modules = [
           determinate.nixosModules.default
-          #microvm.nixosModules.host
+          microvm.nixosModules.host
           ./darter/configuration.nix
         ];
       };
