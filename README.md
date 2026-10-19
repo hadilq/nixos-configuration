@@ -25,6 +25,17 @@ In case of remote configuration run something like this
 $ nixos-rebuild switch --flake .#mini --target-host root@minipc
 ```
 
+# Local configuration
+I usually do
+```
+git update-index --assume-unchanged mini/users.nix
+git update-index --assume-unchanged mini/network.nix
+git update-index --skip-worktree mini/users.nix
+git update-index --skip-worktree mini/network.nix
+```
+to avoid committing or resetting it!
+
+
 # Emergency
 If you followed the above [guide](https://gist.github.com/hadilq/a491ca53076f38201a8aa48a0c6afef5) to install,
 you will find below script, which is a part of script in that guide, useful.
