@@ -37,12 +37,11 @@
   systemd.services.cdi-nvidia-strip-glibc = {
     description = "Copy CDI nvidia spec to /etc/cdi and strip glibc mounts";
 
-    # Run after the toolkit CDI generator has produced the file in /run/cdi/
     after = [ "nvidia-container-toolkit-cdi-generator.service" ];
     requires = [ "nvidia-container-toolkit-cdi-generator.service" ];
-
-    # Run on every boot so it picks up driver updates
-    wantedBy = [ "multi-user.target" ];
+    # Re-run whenever the generator (re)runs, and on every boot
+    wantedBy = [ "multi-user.target" "nvidia-container-toolkit-cdi-generator.service" ];
+    partOf = [ "nvidia-container-toolkit-cdi-generator.service" ];
 
     serviceConfig = {
       Type = "oneshot";
@@ -55,42 +54,30 @@
       SRC="/run/cdi/nvidia-container-toolkit.json"
       DST="/etc/cdi/nvidia-container-toolkit.json"
 
-      # Only copy if the destination does not exist yet
-      if [ -f "$DST" ]; then
-        echo "$DST already exists, skipping"
-        exit 0
-      fi
-
-      # Wait for the source file to appear (CDI generator may be slow)
       for i in $(seq 1 30); do
         [ -f "$SRC" ] && break
         echo "Waiting for $SRC ... ($i/30)"
         sleep 1
       done
-
-      if [ ! -f "$SRC" ]; then
-        echo "ERROR: $SRC not found after waiting, aborting"
-        exit 1
-      fi
-
-      echo "Copying $SRC -> $DST and stripping glibc mounts"
+      [ -f "$SRC" ] || { echo "ERROR: $SRC not found"; exit 1; }
 
       mkdir -p /etc/cdi
+      TMP="$(mktemp /etc/cdi/.nvidia-cdi.XXXXXX)"
 
-      # Use jq to remove any mount entry where hostPath or containerPath
-      # contains the string "glibc"
+      # Strip glibc mounts from top-level and per-device containerEdits
       ${pkgs.jq}/bin/jq '
-        .containerEditions |= map(
-          .mounts |= map(
-            select(
-              (.hostPath      | test("glibc"; "i") | not) and
-              (.containerPath | test("glibc"; "i") | not)
-            )
+        (.. | objects | select(has("mounts")) | .mounts) |= map(
+          select(
+            ((.hostPath      // "") | test("glibc"; "i") | not) and
+            ((.containerPath // "") | test("glibc"; "i") | not) and
+            ((.containerPath // "") | test("egl_external_platform\\.d") | not)
           )
         )
-      ' "$SRC" > "$DST"
+      ' "$SRC" > "$TMP"
 
-      echo "Done. Glibc mounts removed from $DST"
+      chmod 644 "$TMP"
+      mv -f "$TMP" "$DST"   # atomic replace
+      echo "Wrote $DST"
     '';
   };
 
