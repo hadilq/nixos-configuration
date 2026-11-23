@@ -15,12 +15,6 @@
     clang
   ];
 
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-    pinentryPackage = pkgs.pinentry-tty;
-  };
-
   programs.zsh = {
     enable = true;
     histFile = "$HOME/.zsh_history";

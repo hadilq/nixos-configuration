@@ -2,10 +2,14 @@
   description = "NixOS baremetal configuration";
 
   inputs = {
-    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3.21";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
     nixpkgs.url = "github:NixOS/nixpkgs/master";
-    microvm = {
-      url = "github:astro/microvm.nix/c103a89f25e6d2c98cee242474fe6867d3266677";
+    nixarchy = {
+      url = "github:olafkfreund/nixarchy/release";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    secret-broker = {
+      url = "github:hadilq/secret-broker/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -15,7 +19,8 @@
       self,
       determinate,
       nixpkgs,
-      microvm,
+      nixarchy,
+      secret-broker,
       ...
     }@attrs:
     {
@@ -24,7 +29,6 @@
         specialArgs = attrs;
         modules = [
           determinate.nixosModules.default
-          microvm.nixosModules.host
           ./darter/configuration.nix
         ];
       };
@@ -41,7 +45,8 @@
         system = "x86_64-linux";
         specialArgs = attrs;
         modules = [
-          #microvm.nixosModules.host
+          nixarchy.nixosModules.nixarchy
+          secret-broker.nixosModules.default
           ./macy/configuration.nix
         ];
       };

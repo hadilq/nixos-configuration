@@ -14,6 +14,7 @@
   boot = {
     kernelModules = [ "kvm-intel" ];
     extraModulePackages = [ ];
+    extraModprobeConfig = "options hid_apple fnmode=2";
     kernelParams = [ "quiet" ];
     plymouth.enable = true;
     supportedFilesystems = [ "btrfs" ];
@@ -33,63 +34,59 @@
         "usbhid"
         "usb_storage"
         "sd_mod"
+        "hid_apple"
+        "dm_crypt"
+        "aes"
+        "xts"
       ];
       kernelModules = [ "dm-snapshot" ];
       luks.devices = {
         root = {
-          device = "/dev/disk/by-uuid/b144559d-15b6-4399-bc2b-adf43a3ab5f1";
+          device = "/dev/disk/by-uuid/c7514e54-95c2-4a7d-ae74-a857dd6300e5";
         };
       };
     };
   };
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/a665129d-4ca4-4aad-8032-cbb2e40071da";
-    fsType = "btrfs";
-    options = [ "subvol=root" ];
-  };
+  fileSystems."/" =
+    { device = "/dev/mapper/lvm-root";
+      fsType = "btrfs";
+      options = [ "subvol=root" ];
+    };
 
-  fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/a665129d-4ca4-4aad-8032-cbb2e40071da";
-    fsType = "btrfs";
-    options = [ "subvol=home" ];
-  };
+  fileSystems."/home" =
+    { device = "/dev/mapper/lvm-root";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
+    };
 
-  fileSystems."/nix" = {
-    device = "/dev/disk/by-uuid/a665129d-4ca4-4aad-8032-cbb2e40071da";
-    fsType = "btrfs";
-    options = [ "subvol=nix" ];
-  };
+  fileSystems."/nix" =
+    { device = "/dev/mapper/lvm-root";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
+    };
 
-  fileSystems."/persist" = {
-    device = "/dev/disk/by-uuid/a665129d-4ca4-4aad-8032-cbb2e40071da";
-    fsType = "btrfs";
-    options = [ "subvol=persist" ];
-  };
+  fileSystems."/persist" =
+    { device = "/dev/mapper/lvm-root";
+      fsType = "btrfs";
+      options = [ "subvol=persist" ];
+    };
 
-  fileSystems."/var/log" = {
-    device = "/dev/disk/by-uuid/a665129d-4ca4-4aad-8032-cbb2e40071da";
-    fsType = "btrfs";
-    options = [ "subvol=log" ];
-  };
+  fileSystems."/var/log" =
+    { device = "/dev/mapper/lvm-root";
+      fsType = "btrfs";
+      options = [ "subvol=log" ];
+    };
 
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/FA0A-5C49";
-    fsType = "vfat";
-    options = [
-      "fmask=0022"
-      "dmask=0022"
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/8B0C-3F8D";
+      fsType = "vfat";
+      options = [ "fmask=0022" "dmask=0022" ];
+    };
+
+  swapDevices =
+    [ { device = "/dev/mapper/lvm-swap"; }
     ];
-  };
-
-  swapDevices = [
-    { device = "/dev/disk/by-uuid/f79960df-1e31-4d44-9fa2-5d5db8aed160"; }
-  ];
-
-  networking.hostName = "macy"; # Define your hostname.
-  networking.networkmanager.enable = true;
-  networking.useDHCP = false;
-  networking.interfaces.wlp3s0.useDHCP = true;
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

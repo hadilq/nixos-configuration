@@ -5,7 +5,6 @@
     ./microvm.nix
     ./apps.nix
     ./virtualisation.nix
-    ./cosmic.nix
     ./accelerated-video-playback.nix
     ./btrfs-diff-command.nix
   ];
@@ -24,22 +23,11 @@
     keyMap = "us";
   };
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  services.libinput = {
-    enable = true;
-    touchpad.naturalScrolling = true;
-  };
-
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
     options = "eng";
   };
-
-  # virtual pdf printer backend. FYI, check /var/spool/cups-pdf-pdf/users/${USER} for the PDFs.
-  services.printing.cups-pdf.enable = true;
-
-  services.gnome.gnome-keyring.enable = true;
 
   security = {
     # PipeWire dependency
@@ -65,7 +53,6 @@
     NIXOS.source = "/persist/etc/NIXOS";
     "NetworkManager/system-connections".source = "/persist/etc/NetworkManager/system-connections";
     "machine-id".source = "/persist/etc/machine-id";
-    #"resolv.conf".source = "/persist/etc/resolv.conf";
   };
 
   systemd.tmpfiles.rules = [
