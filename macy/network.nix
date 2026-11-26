@@ -19,14 +19,22 @@ in
     ];
   };
 
+  services.resolved.fallbackDns = [ "9.9.9.9" ];
+
   networking = {
+    hostName = "macy";
+    networkmanager.enable = true;
+    useDHCP = false;
+    interfaces.wlp3s0.useDHCP = true;
+
+    nameservers = [ "1.1.1.1" "1.0.0.1" ];
     firewall = {
       allowPing = false;
       allowedTCPPorts = [];
       allowedUDPPorts = [];
     };
     # run ifconfig to find the name of your wifi interface
-    interfaces.wlp0s20f3.ipv4.addresses = [{
+    interfaces.wlp3s0.ipv4.addresses = [{
       address = address;
       prefixLength = 28;
     }];

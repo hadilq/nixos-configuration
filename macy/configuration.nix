@@ -10,6 +10,7 @@
     ../modules/configuration.nix
     ../modules/nixarchy.nix
     ../modules/secret-broker.nix
+    ../modules/wifi-sleep.nix
     ./users.nix
     ./network.nix
   ];
