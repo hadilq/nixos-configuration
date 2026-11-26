@@ -29,6 +29,8 @@
         specialArgs = attrs;
         modules = [
           determinate.nixosModules.default
+          nixarchy.nixosModules.nixarchy
+          secret-broker.nixosModules.default
           ./darter/configuration.nix
         ];
       };
