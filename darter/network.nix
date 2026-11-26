@@ -19,8 +19,19 @@ in
     ];
   };
 
+  services.resolved.fallbackDns = [ "9.9.9.9" ];
+
   networking = {
+    hostName = "darter";
+    networkmanager.enable = true;
+
+    useDHCP = lib.mkDefault false;
+    interfaces.enp12s0.useDHCP = lib.mkDefault true;
+    interfaces.wlp0s20f3.useDHCP = lib.mkDefault true;
+
+    nameservers = [ "1.1.1.1" "1.0.0.1" ];
     firewall = {
+      enable = true;
       allowPing = false;
       allowedTCPPorts = [];
       allowedUDPPorts = [];

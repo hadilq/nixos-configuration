@@ -7,8 +7,10 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./commands.nix
     ../modules/configuration.nix
+    ../modules/nixarchy.nix
+    ../modules/secret-broker.nix
+    ./commands.nix
     ./users.nix
     ./network.nix
   ];
