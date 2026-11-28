@@ -7,6 +7,7 @@
     ./virtualisation.nix
     ./accelerated-video-playback.nix
     ./btrfs-diff-command.nix
+    ./keyring.nix
   ];
 
   nix.settings.experimental-features = [
