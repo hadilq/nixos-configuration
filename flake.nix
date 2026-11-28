@@ -3,7 +3,7 @@
 
   inputs = {
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
-    nixpkgs.url = "github:NixOS/nixpkgs/master";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixarchy = {
       url = "github:olafkfreund/nixarchy/release";
       inputs.nixpkgs.follows = "nixpkgs";
